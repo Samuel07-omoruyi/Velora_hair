@@ -1,0 +1,288 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Products - Velora Hair</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff5f9;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      background-color: #851c84;
+      padding: 1em 1.5em;
+      text-align: center;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2em;
+      margin-bottom: 0.3em;
+    }
+
+    header nav {
+      margin-top: 10px;
+    }
+
+    .navbutton {
+      background-color: #c9139c;
+      padding: 10px 20px;
+      margin: 5px;
+      display: inline-block;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, transform 0.2s;
+    }
+
+    .navbutton a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .navbutton:hover {
+      background-color: #e146b0;
+      transform: translateY(-2px);
+    }
+
+    a.home-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 15px;
+      background-color: #ff1493;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    a.home-link:hover {
+      background-color: #e01384;
+    }
+
+    h1, h2 {
+      color: #ff1493;
+    }
+
+    .category {
+      margin-bottom: 60px;
+    }
+
+    .products-grid {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    .product-item {
+      width: 200px;
+      border: 1px solid #ffc0cb;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      background: white;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .product-item:hover {
+      box-shadow: 0 6px 14px rgba(255, 20, 147, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .product-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #c9139c;
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+
+    .add-to-cart {
+      background: #ff1493;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: bold;
+      display: none;
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: background 0.3s ease;
+    }
+
+    .add-to-cart:hover {
+      background: #e01384;
+    }
+
+    .product-item.active .add-to-cart {
+      display: inline-block;
+    }
+
+    .see-more {
+      display: inline-block;
+      padding: 12px 20px;
+      background-color: #ff1493;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    .see-more:hover {
+      background-color: #e01384;
+    }
+
+    #cart-link {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #ff1493;
+      padding: 10px 15px;
+      border-radius: 30px;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    #cart-link:hover {
+      background-color: #e01384;
+    }
+
+    #cart-count {
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Products</h1>
+    <nav>
+      <div class="navbutton"><a href="attachments.html">Attachments & Extensions</a></div>
+      <div class="navbutton"><a href="hair essentials.html">Hair Essentials</a></div>
+      <div class="navbutton"><a href="relaxers.html">Relaxers & Creams</a></div>
+    </nav>
+    <a href="index.html" class="home-link">← Home</a>
+  </header>
+
+  <!-- Attachments Section -->
+  <section class="category">
+    <h2>Attachments</h2>
+    <div class="products-grid">
+      <div class="product-item" data-name="Silky Straight Attachments" data-price="15000">
+        <img src="images/silky_straight_attachment.jpeg" alt="Silky Straight Attachments" />
+        <div>Silky Straight Attachments</div>
+        <div class="price">₦15,000</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product-item" data-name="Body Wave Attachments" data-price="18000">
+        <img src="images/body_wave_attachment.jpeg" alt="Body Wave Attachments" />
+        <div>Body Wave Attachments</div>
+        <div class="price">₦18,000</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <a href="attachments.html" class="see-more">See More →</a>
+  </section>
+
+  <!-- Hair Essentials Section -->
+  <section class="category">
+    <h2>Hair Essentials</h2>
+    <div class="products-grid">
+      <div class="product-item" data-name="Moisturizing Shampoo" data-price="5000">
+        <img src="images/moisturizer.jpeg" alt="Moisturizing Shampoo" />
+        <div>Moisturizing Shampoo</div>
+        <div class="price">₦5,000</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product-item" data-name="Leave-in Conditioner" data-price="4000">
+        <img src="images/conditioner.jpeg" alt="Leave-in Conditioner" />
+        <div>Leave-in Conditioner</div>
+        <div class="price">₦4,000</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <a href="hair essentials.html" class="see-more">See More →</a>
+  </section>
+
+  <!-- Relaxers Section -->
+  <section class="category">
+    <h2>Relaxers</h2>
+    <div class="products-grid">
+      <div class="product-item" data-name="No Lye Creme Relaxer" data-price="1500">
+        <img src="images/no_lye_creme_relaxer.jpeg" alt="No Lye Creme Relaxer" />
+        <div>No Lye Creme Relaxer</div>
+        <div class="price">₦1,500</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product-item" data-name="Strengthening Relaxer" data-price="2800">
+        <img src="images/strengthening_relaxer.jpeg" alt="Strengthening Relaxer" />
+        <div>Strengthening Relaxer</div>
+        <div class="price">₦2,800</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <a href="relaxers.html" class="see-more">See More →</a>
+  </section>
+
+  <!-- Floating Cart Link -->
+  <a href="cart.html" id="cart-link">🛒 <span id="cart-count">0</span></a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").textContent = cart.length;
+    });
+
+    document.querySelectorAll(".product-item").forEach(item => {
+      const button = item.querySelector(".add-to-cart");
+
+      item.addEventListener("click", () => {
+        document.querySelectorAll(".product-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+      });
+
+      button.addEventListener("click", e => {
+        e.stopPropagation();
+        const name = item.dataset.name;
+        const price = parseInt(item.dataset.price);
+        const image = item.querySelector("img").getAttribute("src");
+
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, price, image });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        document.getElementById("cart-count").textContent = cart.length;
+        alert(`${name} added to cart!`);
+      });
+    });
+  </script>
+</body>
+</html>

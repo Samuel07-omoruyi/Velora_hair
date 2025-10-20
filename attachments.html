@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attachments - Velora Hair</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff5f9;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      background-color: #851c84;
+      padding: 1em 1.5em;
+      text-align: center;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2em;
+      margin-bottom: 0.3em;
+    }
+
+    nav .navbutton {
+      display: inline-block;
+      margin: 5px;
+      background-color: #c9139c;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .navbutton a {
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbutton:hover {
+      background-color: #e146b0;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 15px;
+      background-color: #ff1493;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-link:hover {
+      background-color: #e01384;
+    }
+
+    .products-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .product-item {
+      width: 220px;
+      border: 1px solid #ffc0cb;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      background: white;
+      cursor: pointer;
+      position: relative;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .product-item:hover {
+      box-shadow: 0 6px 14px rgba(255, 20, 147, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .product-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      color: #ff1493;
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+
+    .add-to-cart {
+      display: none;
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff1493;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .product-item:hover .add-to-cart {
+      display: block;
+    }
+
+    #cart-link {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #ff1493;
+      padding: 10px 15px;
+      border-radius: 30px;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    #cart-link:hover {
+      background-color: #e01384;
+    }
+
+    #cart-count {
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Attachments and Extensions</h1>
+    <nav>
+      <div class="navbutton"><a href="attachments.html">Attachments & Extensions</a></div>
+      <div class="navbutton"><a href="hair essentials.html">Hair Essentials</a></div>
+      <div class="navbutton"><a href="relaxers.html">Relaxers & Creams</a></div>
+    </nav>
+    <a href="product.html" class="back-link">← Back to products</a>
+  </header>
+
+  <section class="category">
+    <div class="products-grid" id="attachments">
+      <div class="product-item" data-name="Silky Straight Attachments" data-price="15000">
+        <img src="/images/silky_straight_attachment.jpeg" alt="Silky Straight Attachments" />
+        <div>Silky Straight Attachments</div>
+        <div class="price">₦15,000</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product-item" data-name="Kinky Twists" data-price="3600">
+        <img src="/images/kinky_twist.jpeg" alt="Kinky twist" />
+        <div>Kinky Twist</div>
+        <div class="price">₦3,600</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product-item" data-name="Curly Braids" data-price="7900">
+        <img src="/images/curly_braids.jpeg" alt="Curly Braids" />
+        <div>Curly Braids</div>
+        <div class="price">₦7,900</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product-item" data-name="Kinky Twist (Long)" data-price="4500">
+        <img src="/images/long_kinky.jpeg" alt="Kinky Twist (Long)" />
+        <div>Kinky Twist (Long)</div>
+        <div class="price">₦4,500</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Cart Link -->
+  <a href="cart.html" id="cart-link">🛒 <span id="cart-count">0</span></a>
+
+  <script>
+    // Update cart count on page load
+    document.addEventListener("DOMContentLoaded", () => {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").textContent = cart.length;
+    });
+
+    // Add to cart logic
+    document.querySelectorAll('.product-item').forEach(item => {
+      const button = item.querySelector('button.add-to-cart');
+
+      button.addEventListener('click', e => {
+        e.stopPropagation();
+
+        const name = item.getAttribute('data-name');
+        const price = parseInt(item.getAttribute('data-price'));
+        const image = item.querySelector('img').src;
+
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, price, image });
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Update cart count
+        document.getElementById("cart-count").textContent = cart.length;
+
+        alert(`${name} added to cart!`);
+      });
+    });
+  </script>
+</body>
+</html>

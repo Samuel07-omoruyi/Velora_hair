@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart - Velora Hair</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff0f6;
+      color: #333;
+      padding: 60px 20px;
+    }
+
+    header {
+      background-color: rgb(131, 20, 131);
+      padding: 1.2em;
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    h1 {
+      text-align: center;
+      color: #c2185b;
+      margin-bottom: 40px;
+    }
+
+    a.back-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 15px;
+      background-color: #ff1493;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    a.back-link:hover {
+      background-color: #e01384;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cart-item {
+      background: white;
+      border: 1px solid #ccc;
+      border-left: 6px solid #ff1493;
+      padding: 15px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      margin-right: 20px;
+      border-radius: 8px;
+    }
+
+    .cart-details {
+      flex-grow: 1;
+    }
+
+    .cart-details p {
+      margin: 4px 0;
+    }
+
+    .remove-btn {
+      background: #e53935;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .remove-btn:hover {
+      background-color: #c62828;
+    }
+
+    #total {
+      font-weight: bold;
+      font-size: 20px;
+      text-align: right;
+      margin-top: 30px;
+    }
+
+    .checkout-btn {
+      display: block;
+      background: #28a745;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 30px auto 0;
+      transition: background-color 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background-color: #218838;
+    }
+
+    @media (max-width: 600px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cart-item img {
+        margin-bottom: 10px;
+      }
+
+      .remove-btn {
+        margin-top: 10px;
+      }
+
+      #total {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="product.html" class="back-link">← Back to Products</a>
+
+  <div class="container">
+    <h1>Your Cart</h1>
+    <div id="cartItems"></div>
+    <div id="total">Total: ₦0</div>
+    <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+  </div>
+
+  <script>
+    const cartItemsContainer = document.getElementById("cartItems");
+    const totalDisplay = document.getElementById("total");
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+        totalDisplay.textContent = "Total: ₦0";
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+
+        const cartItem = document.createElement("div");
+        cartItem.className = "cart-item";
+
+        cartItem.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="cart-details">
+            <p><strong>${item.name}</strong></p>
+            <p>₦${item.price.toLocaleString()}</p>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+        `;
+
+        cartItemsContainer.appendChild(cartItem);
+      });
+
+      totalDisplay.textContent = "Total: ₦" + total.toLocaleString();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
